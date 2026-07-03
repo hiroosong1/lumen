@@ -1,0 +1,22 @@
+mode: rule
+port: 7890
+
+proxies:
+  - name: "节点-01"
+    type: ss
+    server: example.com
+    port: 8388
+    cipher: chacha20-ietf-poly1305
+    password: "your-password"
+
+proxy-groups:
+  - name: "节点选择"
+    type: select
+    proxies:
+      - "节点-01"
+      - DIRECT
+
+rules:
+  - domain-suffix,google.com,节点选择
+  - domain-suffix,github.com,节点选择
+  - match,节点选择

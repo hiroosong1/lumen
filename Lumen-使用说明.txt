@@ -1,0 +1,78 @@
+========================================
+  Lumen.exe — Windows 代理工具
+========================================
+
+【使用方法】
+
+1. 把 Lumen.exe 和 config.yaml 放在同一个文件夹
+
+2. 双击 Lumen.exe 运行
+   → 第一次运行会自动创建 config.yaml
+   → 弹出提示让你编辑配置
+   → Lumen.exe 会出现在系统托盘（右下角）
+
+3. 用记事本打开 config.yaml，修改:
+   - server: 改成你 VPS 的 IP
+   - password: 改成你设的密码
+
+4. 再次双击 Lumen.exe
+   → 右下角托盘出现图标
+   → 右键托盘图标 → 点「启动代理」
+   → 自动设置系统代理为 127.0.0.1:7890
+   → 弹窗提示已连接
+
+5. 打开浏览器 → 访问 google.com
+
+6. 不用了: 右键托盘图标 → 点「停止代理」或「退出」
+
+【托盘菜单】
+  - 启动代理 / 停止代理
+  - 编辑配置 (用记事本打开 config.yaml)
+  - 打开系统代理设置
+  - 退出
+
+【前提条件】
+  你需要一台海外 VPS 运行 Lumen Server
+
+  VPS 上:
+    go build -o lumen-server .
+    echo 'shadowsocks:
+      port: 8388
+      cipher: chacha20-ietf-poly1305
+      password: "你的密码"
+    vless:
+      port: 0
+    trojan:
+      port: 0' > config.yaml
+    ./lumen-server -c config.yaml
+    ufw allow 8388/tcp
+
+【config.yaml 格式】
+
+mode: rule
+port: 7890
+
+proxies:
+  - name: "我的节点"
+    type: ss              # 协议: ss / vless / trojan
+    server: 1.2.3.4       # VPS IP
+    port: 8388            # VPS 端口
+    cipher: chacha20-ietf-poly1305
+    password: "密码"
+
+proxy-groups:
+  - name: "节点选择"
+    type: select
+    proxies:
+      - "我的节点"
+      - DIRECT
+
+rules:
+  - domain-suffix,google.com,节点选择
+  - domain-suffix,github.com,节点选择
+  - match,节点选择
+
+【不需要安装任何东西】
+  Lumen.exe 是独立的可执行文件
+  不需要 .NET、不需要 Go、不需要运行库
+  双击就能跑

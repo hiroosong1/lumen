@@ -1,0 +1,25 @@
+# Lumen Server 配置 - 部署在 VPS 上
+
+shadowsocks:
+  port: 8388
+  cipher: 2022-blake3-aes-256-gcm
+  password: "your-ss-password"
+
+vless:
+  port: 443
+  uuid: "d342d11e-d424-4583-b36e-524ab1f0afa4"
+  flow: "xtls-rprx-vision"
+  tls:
+    cert: /etc/ssl/certs/cert.pem
+    key: /etc/ssl/certs/key.pem
+  websocket:
+    enable: true
+    path: /vless-ws
+    host: your-domain.com
+
+trojan:
+  port: 8443
+  password: "your-trojan-password"
+  tls:
+    cert: /etc/ssl/certs/cert.pem
+    key: /etc/ssl/certs/key.pem

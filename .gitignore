@@ -1,0 +1,26 @@
+# 编译产物
+*.exe
+*.dll
+*.aar
+*.xcframework
+lumen-core
+lumen-server
+server/server
+
+# Go
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+DerivedData/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.zip
+*.tar.gz

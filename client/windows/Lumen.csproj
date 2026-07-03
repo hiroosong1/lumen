@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Lumen</RootNamespace>
+    <AssemblyName>Lumen</AssemblyName>
+    <Version>0.1.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 把 bin 目录的 lumen-core.exe 复制到输出目录 -->
+    <None Include="bin\lumen-core.exe" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
